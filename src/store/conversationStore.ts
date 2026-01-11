@@ -35,18 +35,21 @@ class ConversationStore {
   startEvictionLoop(): void {
     const interval = setInterval(() => {
       const now = Date.now();
-      let evictedCount = 0;
+      const toDelete: string[] = [];
 
       for (const [id, conv] of this.map) {
         if (now - conv.lastAccessedAt.getTime() > TTL_MS) {
           logger.info({ conversationId: id }, "Evicting stale conversation");
-          this.map.delete(id);
-          evictedCount++;
+          toDelete.push(id);
         }
       }
 
-      if (evictedCount > 0) {
-        logger.info({ evictedCount, totalActive: this.map.size }, "Eviction loop completed");
+      for (const id of toDelete) {
+        this.map.delete(id);
+      }
+
+      if (toDelete.length > 0) {
+        logger.info({ evictedCount: toDelete.length, totalActive: this.map.size }, "Eviction loop completed");
       }
     }, CLEANUP_INTERVAL_MS);
 

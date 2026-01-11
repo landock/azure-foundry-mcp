@@ -9,7 +9,7 @@ export function registerClearConversation(server: McpServer): void {
     "clear_conversation",
     "Clear a specific conversation's history",
     {
-      conversation_id: z.string().describe("The conversation ID to clear"),
+      conversation_id: z.string().uuid().describe("The conversation ID to clear"),
     },
     async ({ conversation_id }) => {
       logger.info({ conversationId: conversation_id }, "clear_conversation called");

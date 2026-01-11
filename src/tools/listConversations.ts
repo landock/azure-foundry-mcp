@@ -21,6 +21,10 @@ export function registerListConversations(server: McpServer): void {
 
       const conversations = Array.from(conversationStore.entries());
 
+      for (const [id, conv] of conversations) {
+        conv.lastAccessedAt = new Date();
+      }
+
       let paginatedConversations = conversations.slice(offset);
 
       if (limit) {

@@ -34,6 +34,9 @@ export const getAgentId = async (): Promise<string> => {
   return cachedAgentIdPromise;
 };
 
+const POLLING_TIMEOUT_MS = 60 * 1000;
+const POLLING_INTERVAL_MS = 1000;
+
 export const sendMessageAndGetReply = async (
   threadId: string,
   agentId: string,
@@ -42,9 +45,15 @@ export const sendMessageAndGetReply = async (
   await agentsClient.messages.create(threadId, "user", userMsg);
   logger.debug({ threadId, messageLength: userMsg.length }, "User message sent");
 
-  const run = await agentsClient.runs.createAndPoll(threadId, agentId, {
-    pollingOptions: { intervalInMs: 1000 },
+  const runPromise = agentsClient.runs.createAndPoll(threadId, agentId, {
+    pollingOptions: { intervalInMs: POLLING_INTERVAL_MS },
   });
+
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    setTimeout(() => reject(new Error("Agent run timed out after 60 seconds")), POLLING_TIMEOUT_MS);
+  });
+
+  const run = await Promise.race([runPromise, timeoutPromise]);
 
   if (run.status !== "completed") {
     logger.error({ threadId, status: run.status, lastError: run.lastError }, "Run did not complete successfully");

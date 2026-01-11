@@ -35,6 +35,7 @@ export function registerAskFoundryAgent(server: McpServer): void {
           };
           conversationStore.set(convId, conversation);
         }
+        conversation.lastAccessedAt = new Date();
 
         const { reply } = await sendMessageAndGetReply(conversation.threadId, conversation.agentId, message);
 

@@ -8,7 +8,7 @@ export function registerGetConversationHistory(server: McpServer): void {
     "get_conversation_history",
     "Get the full message history of a conversation",
     {
-      conversation_id: z.string().describe("The conversation ID to get history for"),
+      conversation_id: z.string().uuid().describe("The conversation ID to get history for"),
     },
     async ({ conversation_id }) => {
       logger.info({ conversationId: conversation_id }, "get_conversation_history called");
