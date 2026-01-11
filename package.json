@@ -1,0 +1,27 @@
+{
+  "name": "azure-foundry-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that wraps Azure AI Foundry agents as tools for Claude and other LLMs",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "inspector": "npx @modelcontextprotocol/inspector tsx src/index.ts"
+  },
+  "dependencies": {
+    "@azure/ai-agents": "^1.1.0",
+    "@azure/ai-projects": "^1.0.0-beta.7",
+    "@azure/identity": "^4.6.0",
+    "@modelcontextprotocol/sdk": "^1.11.0",
+    "openai": "^4.96.0",
+    "pino": "^10.1.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.18",
+    "@types/pino": "^7.0.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
