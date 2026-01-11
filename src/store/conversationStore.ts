@@ -1,6 +1,6 @@
-import { Conversation } from "../types/index.js";
-import { ENV } from "../config/env.js";
-import { logger } from "../utils/logger.js";
+import { Conversation } from '../types/index.js';
+import { ENV } from '../config/env.js';
+import { logger } from '../utils/logger.js';
 
 const TTL_MS = ENV.CONVERSATION_TTL_HOURS * 60 * 60 * 1000;
 const CLEANUP_INTERVAL_MS = ENV.CLEANUP_INTERVAL_MINUTES * 60 * 1000;
@@ -39,7 +39,7 @@ class ConversationStore {
 
       for (const [id, conv] of this.map) {
         if (now - conv.lastAccessedAt.getTime() > TTL_MS) {
-          logger.info({ conversationId: id }, "Evicting stale conversation");
+          logger.info({ conversationId: id }, 'Evicting stale conversation');
           toDelete.push(id);
         }
       }
@@ -49,14 +49,20 @@ class ConversationStore {
       }
 
       if (toDelete.length > 0) {
-        logger.info({ evictedCount: toDelete.length, totalActive: this.map.size }, "Eviction loop completed");
+        logger.info(
+          { evictedCount: toDelete.length, totalActive: this.map.size },
+          'Eviction loop completed',
+        );
       }
     }, CLEANUP_INTERVAL_MS);
 
     interval.unref();
     logger.info(
-      { ttlHours: ENV.CONVERSATION_TTL_HOURS, cleanupIntervalMinutes: ENV.CLEANUP_INTERVAL_MINUTES },
-      "Started conversation eviction loop"
+      {
+        ttlHours: ENV.CONVERSATION_TTL_HOURS,
+        cleanupIntervalMinutes: ENV.CLEANUP_INTERVAL_MINUTES,
+      },
+      'Started conversation eviction loop',
     );
   }
 }

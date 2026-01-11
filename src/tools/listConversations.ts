@@ -1,7 +1,7 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { z } from "zod";
-import { conversationStore } from "../store/conversationStore.js";
-import { logger } from "../utils/logger.js";
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+import { conversationStore } from '../store/conversationStore.js';
+import { logger } from '../utils/logger.js';
 
 interface ListConversationsArgs {
   limit?: number;
@@ -10,18 +10,23 @@ interface ListConversationsArgs {
 
 export function registerListConversations(server: McpServer): void {
   server.tool(
-    "list_conversations",
-    "List all active conversation IDs with metadata",
+    'list_conversations',
+    'List all active conversation IDs with metadata',
     {
-      limit: z.number().min(1).max(100).optional().describe("Maximum number of conversations to return (default: all)"),
-      offset: z.number().min(0).optional().describe("Number of conversations to skip (default: 0)"),
+      limit: z
+        .number()
+        .min(1)
+        .max(100)
+        .optional()
+        .describe('Maximum number of conversations to return (default: all)'),
+      offset: z.number().min(0).optional().describe('Number of conversations to skip (default: 0)'),
     },
     async ({ limit, offset = 0 }: ListConversationsArgs) => {
-      logger.info({ limit, offset }, "list_conversations called");
+      logger.info({ limit, offset }, 'list_conversations called');
 
       const conversations = Array.from(conversationStore.entries());
 
-      for (const [id, conv] of conversations) {
+      for (const [_id, conv] of conversations) {
         conv.lastAccessedAt = new Date();
       }
 
@@ -43,7 +48,7 @@ export function registerListConversations(server: McpServer): void {
       return {
         content: [
           {
-            type: "text" as const,
+            type: 'text' as const,
             text: JSON.stringify(
               {
                 conversations: conversationList,
@@ -52,11 +57,11 @@ export function registerListConversations(server: McpServer): void {
                 offset,
               },
               null,
-              2
+              2,
             ),
           },
         ],
       };
-    }
+    },
   );
 }

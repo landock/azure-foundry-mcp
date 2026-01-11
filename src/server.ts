@@ -1,12 +1,12 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { logger } from "./utils/logger.js";
-import { registerAllTools } from "./tools/index.js";
-import { ENV } from "./config/env.js";
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { logger } from './utils/logger.js';
+import { registerAllTools } from './tools/index.js';
+import { ENV } from './config/env.js';
 
 export const server = new McpServer({
-  name: "azure-foundry-agent",
-  version: "1.0.0",
+  name: 'azure-foundry-agent',
+  version: '1.0.0',
 });
 
 registerAllTools(server);
@@ -20,26 +20,29 @@ export async function start(): Promise<void> {
       endpoint: ENV.AZURE_FOUNDRY_ENDPOINT,
       ttlHours: ENV.CONVERSATION_TTL_HOURS,
     },
-    "Azure Foundry MCP Server is up and listening"
+    'Azure Foundry MCP Server is up and listening',
   );
 }
 
 export async function stop(): Promise<void> {
   try {
-    logger.info("MCP server shutting down");
+    logger.info('MCP server shutting down');
   } catch (err) {
-    logger.error({ error: err instanceof Error ? err.message : String(err) }, "Error while shutting down MCP server");
+    logger.error(
+      { error: err instanceof Error ? err.message : String(err) },
+      'Error while shutting down MCP server',
+    );
   }
 }
 
-process.once("SIGINT", async () => {
-  logger.info("Received SIGINT – shutting down");
+process.once('SIGINT', async () => {
+  logger.info('Received SIGINT – shutting down');
   await stop();
   process.exit(0);
 });
 
-process.once("SIGTERM", async () => {
-  logger.info("Received SIGTERM – shutting down");
+process.once('SIGTERM', async () => {
+  logger.info('Received SIGTERM – shutting down');
   await stop();
   process.exit(0);
 });

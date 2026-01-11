@@ -1,17 +1,17 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { z } from "zod";
-import { conversationStore } from "../store/conversationStore.js";
-import { logger } from "../utils/logger.js";
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+import { conversationStore } from '../store/conversationStore.js';
+import { logger } from '../utils/logger.js';
 
 export function registerGetConversationHistory(server: McpServer): void {
   server.tool(
-    "get_conversation_history",
-    "Get the full message history of a conversation",
+    'get_conversation_history',
+    'Get the full message history of a conversation',
     {
-      conversation_id: z.string().uuid().describe("The conversation ID to get history for"),
+      conversation_id: z.string().uuid().describe('The conversation ID to get history for'),
     },
     async ({ conversation_id }) => {
-      logger.info({ conversationId: conversation_id }, "get_conversation_history called");
+      logger.info({ conversationId: conversation_id }, 'get_conversation_history called');
 
       const conversation = conversationStore.get(conversation_id);
 
@@ -19,7 +19,7 @@ export function registerGetConversationHistory(server: McpServer): void {
         return {
           content: [
             {
-              type: "text" as const,
+              type: 'text' as const,
               text: `Conversation ${conversation_id} not found.`,
             },
           ],
@@ -30,7 +30,7 @@ export function registerGetConversationHistory(server: McpServer): void {
       return {
         content: [
           {
-            type: "text" as const,
+            type: 'text' as const,
             text: JSON.stringify(
               {
                 conversation_id,
@@ -41,11 +41,11 @@ export function registerGetConversationHistory(server: McpServer): void {
                 last_accessed_at: conversation.lastAccessedAt.toISOString(),
               },
               null,
-              2
+              2,
             ),
           },
         ],
       };
-    }
+    },
   );
 }

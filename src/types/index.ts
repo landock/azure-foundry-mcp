@@ -1,4 +1,4 @@
-export type Role = "user" | "assistant";
+export type Role = 'user' | 'assistant';
 
 export interface SimpleMessage {
   role: Role;
@@ -8,9 +8,7 @@ export interface SimpleMessage {
 export interface AzureMessage {
   id: string;
   role: Role;
-  content: Array<
-    | { type: "text"; text: { value: string } }
-  >;
+  content: Array<{ type: 'text'; text: { value: string } }>;
 }
 
 export interface Conversation {
