@@ -16,8 +16,8 @@
     "check": "bunx tsc --noEmit && bun test && bun run format:check && bun run lint"
   },
   "dependencies": {
-    "@azure/ai-agents": "^1.1.0",
-    "@azure/ai-projects": "^1.0.0-beta.7",
+    "@azure/ai-agents": "1.2.0-beta.2",
+    "@azure/ai-projects": "2.0.0-beta.3",
     "@azure/identity": "^4.6.0",
     "@modelcontextprotocol/sdk": "^1.11.0",
     "openai": "^4.96.0",

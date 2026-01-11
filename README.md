@@ -2,13 +2,16 @@
 
 An MCP (Model Context Protocol) server that wraps Azure AI Foundry agents, making them callable from Claude Code and other LLM tools.
 
+**✨ Now supports Azure AI Foundry NextGen agents!** This server uses the latest beta SDKs (`@azure/ai-agents@1.2.0-beta.2` and `@azure/ai-projects@2.0.0-beta.3`) to work with both classic and nextgen Azure AI Foundry agents.
+
 ## Setup
 
 ### 1. Install dependencies
 
 ```bash
 cd azure-foundry-mcp
-npm install
+bun install
+# or: npm install
 ```
 
 ### 2. Azure Authentication
@@ -33,6 +36,12 @@ AZURE_FOUNDRY_ENDPOINT=https://your-resource.services.ai.azure.com/api/projects/
 AZURE_FOUNDRY_AGENT_NAME=your-agent-name
 ```
 
+**Finding your endpoint:**
+- Go to [Azure AI Foundry](https://ai.azure.com)
+- Navigate to your project
+- For NextGen agents: The endpoint format is `https://{resource}.services.ai.azure.com/api/projects/{project-name}`
+- Your agent name is shown in the Agents section of the portal
+
 ## Configure Claude Code
 
 Add to your `~/.claude.json` or project `.mcp.json`:
@@ -41,16 +50,18 @@ Add to your `~/.claude.json` or project `.mcp.json`:
 {
   "mcpServers": {
     "azure-foundry": {
-      "command": "npx",
-      "args": ["tsx", "/Users/michael.easley/Repos/azure-foundry-mcp/src/index.ts"],
+      "command": "bun",
+      "args": ["run", "/path/to/azure-foundry-mcp/src/index.ts"],
       "env": {
-        "AZURE_FOUNDRY_ENDPOINT": "https://mikeeasley-1469-resource.services.ai.azure.com/api/projects/mikeeasley-1469",
-        "AZURE_FOUNDRY_AGENT_NAME": "oz120"
+        "AZURE_FOUNDRY_ENDPOINT": "https://your-resource.services.ai.azure.com/api/projects/your-project",
+        "AZURE_FOUNDRY_AGENT_NAME": "your-agent-name"
       }
     }
   }
 }
 ```
+
+> **Note:** You can also use `"command": "npx"` with `"args": ["tsx", "/path/to/src/index.ts"]` if you prefer npm/npx.
 
 ## Available Tools
 
@@ -83,16 +94,26 @@ Clear a specific conversation's history.
 ### With MCP Inspector
 
 ```bash
-npm run inspector
+bun run inspector
+# or: npm run inspector
 ```
 
 ### Manually
 
 ```bash
-npm start
+bun run start
+# or: npm start
 ```
 
 Then restart Claude Code and check available tools with `/mcp`.
+
+### Test NextGen Agent Connection
+
+```bash
+bun run scripts/test-nextgen-agent.ts
+```
+
+This will verify that your server can successfully communicate with your Azure AI Foundry agent.
 
 ## Multi-turn Conversations
 

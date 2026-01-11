@@ -1,6 +1,10 @@
 {
   "mcpServers": {
     "spawner": {
+      "transport": "http",
+      "url": "https://mcp.vibeship.co/mcp"
+    },
+    "azure-foundry": {
       "command": "bun",
       "args": [
         "run",
