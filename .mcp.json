@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "spawner": {
+      "command": "bun",
+      "args": [
+        "run",
+        "/Users/michael.easley/Repos/azure-foundry-mcp/src/index.ts"
+      ],
+      "env": {
+        "AZURE_FOUNDRY_ENDPOINT": "https://mikeeasley-1469-resource.services.ai.azure.com/api/projects/mikeeasley-1469",
+        "AZURE_FOUNDRY_AGENT_NAME": "assistant"
+      }
+    }
+  }
+}
